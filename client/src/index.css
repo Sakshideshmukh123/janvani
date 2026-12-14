@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Nirmala UI', 'Noto Sans Devanagari', 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --color-canvas: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-ink: #172033;
+  --color-ink-soft: #3b4456;
+  --color-muted: #667085;
+  --color-line: #e7e4dd;
+  --color-line-strong: #d6d2c9;
+
+  --color-brand-50: #eef7f5;
+  --color-brand-100: #d5ede8;
+  --color-brand-200: #a9d8cf;
+  --color-brand-500: #16968a;
+  --color-brand-600: #0e7c72;
+  --color-brand-700: #0b655d;
+  --color-brand-800: #0a514b;
+
+  --color-p1: #b42318;
+  --color-p1-bg: #fef3f2;
+  --color-p1-line: #fecdca;
+  --color-p2: #b54708;
+  --color-p2-bg: #fffaeb;
+  --color-p2-line: #fedf89;
+  --color-p3: #067647;
+  --color-p3-bg: #ecfdf3;
+  --color-p3-line: #abefc6;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas text-ink;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  ::selection {
+    @apply bg-brand-100;
+  }
+}
+
+/* Leaflet controls should sit below our sticky header and menus. */
+.leaflet-container {
+  font: inherit;
+  z-index: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
